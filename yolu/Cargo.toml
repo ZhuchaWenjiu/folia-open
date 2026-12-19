@@ -10,4 +10,4 @@ license = "AGPL-3.0-only"
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
-iced = "0.14"
+iced = { version = "0.14", features = ["tokio"] }

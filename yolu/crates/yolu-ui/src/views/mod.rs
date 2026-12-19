@@ -84,7 +84,7 @@ pub fn pill(label: impl Into<String>, selected: bool, message: Message) -> Eleme
 }
 
 /// Placeholder artwork block; real build draws decoded covers from the core.
-pub fn cover_box(size: f32, index: usize, radius: u16) -> Element<'static, Message> {
+pub fn cover_box(size: f32, index: usize, radius: f32) -> Element<'static, Message> {
     container(text("").size(1))
         .width(Length::Fixed(size))
         .height(Length::Fixed(size))

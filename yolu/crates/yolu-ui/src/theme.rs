@@ -51,7 +51,7 @@ pub fn accent_pill(_theme: &iced::Theme) -> container::Style {
     }
 }
 
-pub fn rounded(radius: u16) -> Border {
+pub fn rounded(radius: f32) -> Border {
     iced::border::rounded(radius)
 }
 

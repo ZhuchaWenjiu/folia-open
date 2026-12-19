@@ -42,7 +42,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         .girth(3)
         .length(Length::Fill)
         .style(|_t: &iced::Theme| progress_bar::Style {
-            background: Some(Background::Color(theme::CARD_HI)),
+            background: Background::Color(theme::CARD_HI),
             bar: Background::Color(theme::ACCENT),
             border: theme::rounded(2),
         });
