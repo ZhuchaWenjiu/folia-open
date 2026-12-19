@@ -134,7 +134,7 @@ internal fun HomePage(
                 }) {
                     CompositionLocalProvider(LocalPlayerCoversPage provides pageCovered) {
                         if (online && session.phase != SessionPhase.SIGNED_IN) {
-                            Guest(bridge, session.phase == SessionPhase.RESOLVING) { loginOpen = true }
+                            Guest(bridge, session.phase == SessionPhase.RESOLVING, onLogin = { loginOpen = true }, onSearch = onOpenSearch)
                         } else if (items.isEmpty()) {
                             Text(bridge.t(if (tab == "local") "localMusic.noLocalMusic" else "home.loadingLibrary"), modifier = Modifier.align(Alignment.Center).padding(24.dp))
                         } else {
@@ -190,13 +190,14 @@ private fun exploreItem(card: ExploreCard): WallItem {
 }
 
 @Composable
-private fun Guest(bridge: FoliaBridge, resolving: Boolean, onLogin: () -> Unit) {
+private fun Guest(bridge: FoliaBridge, resolving: Boolean, onLogin: () -> Unit, onSearch: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(28.dp), contentAlignment = Alignment.Center) {
       Column(Modifier.avoidPlayer(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(bridge.t(if (resolving) "home.loading" else "libraryBravaisHome.wallHint.guestTitle"), style = MaterialTheme.typography.titleLarge)
         if (!resolving) {
             Text(bridge.t("libraryBravaisHome.connect"), modifier = Modifier.padding(top = 12.dp))
             Button(onClick = onLogin, modifier = Modifier.padding(top = 16.dp)) { Text(bridge.t("libraryBravaisHome.connect")) }
+            TextButton(onClick = onSearch, modifier = Modifier.padding(top = 8.dp)) { Text("搜索歌曲（免登录）") }
         }
       }
     }
