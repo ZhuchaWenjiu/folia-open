@@ -1,0 +1,20 @@
+folia-open
+==========
+
+An open-source Android build of Folia, the lyrics-visualizer music player.
+
+This source is derived from the AGPL-3.0 Android client of Folia:
+
+  - Upstream Android client: Techuouo520/Folia-rust-android (AGPL-3.0)
+  - Rust core:               Techuouo520/Folia-rust        (AGPL-3.0)
+  - Original project:        chthollyphile/folia-major     (AGPL-3.0)
+
+All of the above are distributed under the GNU Affero General Public License v3.0.
+See LICENSE. This build corresponds to the upstream code and contains NO
+licensing / paywall / DRM / account-activation code. Original copyright notices
+and source headers are preserved.
+
+We republish and build it under the AGPL because the upstream moved its Android
+client to closed-source while continuing to distribute binaries of AGPL-derived
+code; AGPL-3.0 grants everyone the irrevocable right to use, modify and
+redistribute published AGPL source.
