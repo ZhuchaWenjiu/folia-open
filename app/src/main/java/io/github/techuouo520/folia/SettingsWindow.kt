@@ -81,6 +81,7 @@ private fun SettingsBody(bridge: FoliaBridge,dark: Boolean,interactive: Boolean)
             menu=null
         }
     }
+    SourcesGroup(bridge,dark,interactive)
 }
 
 @Composable
