@@ -44,6 +44,8 @@ pub enum BridgeError {
     Settings { reason: String },
     #[error("online failed: {reason}")]
     Online { reason: String },
+    #[error("custom source failed: {reason}")]
+    Source { reason: String },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
@@ -299,6 +301,9 @@ impl FoliaBridge {
         let settings = settings::SettingsHost::open(&dirs.config)?;
         let library = library::LibraryHost::open(&dirs.data.join("library.db"))?;
         let online = online::OnlineHost::start(&dirs.cache)?;
+        if let Err(error) = online.restore_sources(folia_store::Store::at(&dirs.config), dirs.data.clone()) {
+            tracing::warn!(error = %error, "custom sources were not restored");
+        }
         let covers = covers::CoverHost::start(online.cover_fetcher());
         let playback = playback::PlaybackHost::start(online.audio_fetcher(), online.lyrics_fetcher(), dirs.config.join("playback-resume.json"))?;
         playback.set_volume(settings.volume())?;
@@ -328,6 +333,49 @@ impl FoliaBridge {
 
     pub fn music_folder(&self) -> Result<String, BridgeError> {
         self.library.folder()
+    }
+
+    // ---- Custom (LX / luoxue) music sources: all state is passed as JSON strings. ----
+    pub fn custom_sources(&self) -> Result<String, BridgeError> {
+        self.online.custom_sources_json()
+    }
+
+    pub fn custom_source_only(&self) -> bool {
+        self.online.custom_source_only()
+    }
+
+    pub fn set_custom_source_only(&self, only: bool) -> Result<String, BridgeError> {
+        self.online.set_custom_source_only(only)
+    }
+
+    pub fn import_source_js(&self, code: String) -> Result<String, BridgeError> {
+        let dir = self.dirs.cache.join("sources-import");
+        std::fs::create_dir_all(&dir).map_err(|error| BridgeError::Source { reason: error.to_string() })?;
+        let path = dir.join("import.js");
+        std::fs::write(&path, code).map_err(|error| BridgeError::Source { reason: error.to_string() })?;
+        let result = self.online.import_source_path(&path);
+        let _ = std::fs::remove_file(&path);
+        result
+    }
+
+    pub fn import_source_url(&self, url: String) -> Result<String, BridgeError> {
+        self.online.import_source_url(&url)
+    }
+
+    pub fn enable_source(&self, id: String, enabled: bool) -> Result<String, BridgeError> {
+        self.online.enable_source(&id, enabled)
+    }
+
+    pub fn move_source(&self, id: String, index: u32) -> Result<String, BridgeError> {
+        self.online.move_source(&id, index as usize)
+    }
+
+    pub fn remove_source(&self, id: String) -> Result<String, BridgeError> {
+        self.online.remove_source(&id)
+    }
+
+    pub fn source_update_alerts(&self) -> Result<String, BridgeError> {
+        self.online.source_update_alerts_json()
     }
 
     pub fn start_scan(&self) -> Result<(), BridgeError> {

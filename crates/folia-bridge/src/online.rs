@@ -174,6 +174,74 @@ impl OnlineHost {
         self.omni.platforms()
     }
 
+    // ---- Custom (LX / luoxue) sources. Sync methods are called from the Kotlin/JNI thread. ----
+    pub(crate) fn restore_sources(&self, store: folia_store::Store, data: PathBuf) -> Result<(), crate::BridgeError> {
+        self.omni
+            .restore_sources(store, data)
+            .map(|_| ())
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn custom_sources_json(&self) -> Result<String, crate::BridgeError> {
+        serde_json::to_string(&self.omni.custom_sources())
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn custom_source_only(&self) -> bool {
+        self.omni.custom_source_only()
+    }
+
+    pub(crate) fn set_custom_source_only(&self, only: bool) -> Result<String, crate::BridgeError> {
+        let settings = self
+            .omni
+            .set_custom_source_only(only)
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn import_source_path(&self, path: &Path) -> Result<String, crate::BridgeError> {
+        let settings =
+            self.omni.import_source(path).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn import_source_url(&self, url: &str) -> Result<String, crate::BridgeError> {
+        let settings = self
+            .runtime
+            .block_on(self.omni.import_source_url(url))
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn enable_source(&self, id: &str, enabled: bool) -> Result<String, crate::BridgeError> {
+        let settings = self
+            .omni
+            .enable_source(id, enabled)
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn move_source(&self, id: &str, index: usize) -> Result<String, crate::BridgeError> {
+        let settings = self
+            .omni
+            .move_source(id, index)
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn remove_source(&self, id: &str) -> Result<String, crate::BridgeError> {
+        let settings = self
+            .omni
+            .remove_source(id)
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
+        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
+    pub(crate) fn source_update_alerts_json(&self) -> Result<String, crate::BridgeError> {
+        serde_json::to_string(&self.omni.source_update_alerts())
+            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
+    }
+
     pub(crate) fn restore(&self, preferred: String) {
         let omni = self.omni.clone();
         let state = Arc::clone(&self.state);
