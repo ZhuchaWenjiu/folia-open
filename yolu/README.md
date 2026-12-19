@@ -2,7 +2,7 @@
 
 目标：行为与画面尽量贴近 `folia-v0.1.5-android-arm64.apk`（Yolu / 悠律 0.1.5）。
 基线数据在 `docs/`（`v0.1.5-baseline.md`、`v0.1.5-screen-spec.md`）与 `tools/api.json`。
-CI：`.github/workflows/yolu-ci.yml`（push 到 `yolu-rust` 或改动 `yolu/**` 时触发，`cargo check` + `cargo build -p yolu-ui`）。
+CI：`.github/workflows/yolu-ci.yml`（push 到 `yolu-rust` 或改动 `yolu/**` 时触发，`cargo check` + `cargo build -p yolu-ui`，成功后上传 `yolu-ui-linux-x64` 产物）。当前状态：**CI 全绿**（Rust 1.99.1，iced 0.14.0）。
 
 ## 结构
 
@@ -47,7 +47,7 @@ python3 gen_rust.py ../crates/yolu-core/src
 - **类型推断**：`List` 的泛型元素在 dex 描述符里丢失，是按方法名/字段名推断的（见 `gen_rust.py` 的 `METHOD_LIST` / `RECORD_LIST_FIELDS`）；`Lnw2` 是 Kotlin `UInt` 值类，按 `u32` 处理；`discNo` / `trackNo` 可能实际为可空。接真桥接时要对照 uniffi 元数据校正。
 - **参数名**：dex 不保留参数名，生成的是 `arg0..`。
 - **BridgeError 变体**：按 Kotlin `BridgeException` 子类名还原（Directory / Library / Online / Playback / Settings / Translation …）。
-- **编译验证走 CI**：开发机没有 Rust 工具链，`cargo check` 由 GitHub Actions（`yolu-ci`）执行；代码是照 iced 0.14 文档写的，widget API 细节以 CI 结果为准逐步收敛。
+- **编译验证走 CI**：开发机没有 Rust 工具链，`cargo check` / `cargo build` 由 GitHub Actions（`yolu-ci`）执行，当前 0 错误（少量 unused 警告）。
 - **画面**：封面用占位色块（未接图片解码），字体用默认字体（录屏的衬线歌词字形未复刻），无自定义滚动条样式。
 
 ## 跑起来
