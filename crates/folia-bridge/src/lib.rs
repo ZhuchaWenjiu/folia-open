@@ -340,14 +340,6 @@ impl FoliaBridge {
         self.online.custom_sources_json()
     }
 
-    pub fn custom_source_only(&self) -> bool {
-        self.online.custom_source_only()
-    }
-
-    pub fn set_custom_source_only(&self, only: bool) -> Result<String, BridgeError> {
-        self.online.set_custom_source_only(only)
-    }
-
     pub fn import_source_js(&self, code: String) -> Result<String, BridgeError> {
         let dir = self.dirs.cache.join("sources-import");
         std::fs::create_dir_all(&dir).map_err(|error| BridgeError::Source { reason: error.to_string() })?;
@@ -372,10 +364,6 @@ impl FoliaBridge {
 
     pub fn remove_source(&self, id: String) -> Result<String, BridgeError> {
         self.online.remove_source(&id)
-    }
-
-    pub fn source_update_alerts(&self) -> Result<String, BridgeError> {
-        self.online.source_update_alerts_json()
     }
 
     pub fn start_scan(&self) -> Result<(), BridgeError> {

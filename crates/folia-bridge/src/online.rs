@@ -187,18 +187,6 @@ impl OnlineHost {
             .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
     }
 
-    pub(crate) fn custom_source_only(&self) -> bool {
-        self.omni.custom_source_only()
-    }
-
-    pub(crate) fn set_custom_source_only(&self, only: bool) -> Result<String, crate::BridgeError> {
-        let settings = self
-            .omni
-            .set_custom_source_only(only)
-            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
-        serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
-    }
-
     pub(crate) fn import_source_path(&self, path: &Path) -> Result<String, crate::BridgeError> {
         let settings =
             self.omni.import_source(path).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
@@ -235,11 +223,6 @@ impl OnlineHost {
             .remove_source(id)
             .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })?;
         serde_json::to_string(&settings).map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
-    }
-
-    pub(crate) fn source_update_alerts_json(&self) -> Result<String, crate::BridgeError> {
-        serde_json::to_string(&self.omni.source_update_alerts())
-            .map_err(|error| crate::BridgeError::Source { reason: error.to_string() })
     }
 
     pub(crate) fn restore(&self, preferred: String) {

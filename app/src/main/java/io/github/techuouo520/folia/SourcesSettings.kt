@@ -36,12 +36,10 @@ internal fun SourcesGroup(bridge: FoliaBridge, dark: Boolean, interactive: Boole
     val ink = sceneInk(dark)
     val accent = MaterialTheme.colorScheme.primary
     var json by remember { mutableStateOf(runCatching { bridge.customSources() }.getOrDefault("{}")) }
-    var customOnly by remember { mutableStateOf(runCatching { bridge.customSourceOnly() }.getOrDefault(false)) }
     var message by remember { mutableStateOf<String?>(null) }
 
     fun reload() {
         json = runCatching { bridge.customSources() }.getOrDefault(json)
-        customOnly = runCatching { bridge.customSourceOnly() }.getOrDefault(customOnly)
     }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -65,22 +63,6 @@ internal fun SourcesGroup(bridge: FoliaBridge, dark: Boolean, interactive: Boole
     root?.optJSONArray("enabled")?.let { arr -> for (i in 0 until arr.length()) enabledIds.add(arr.optString(i)) }
 
     WindowGroup("音源", dark) {
-        // 仅使用自定义音源
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 64.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Column(Modifier.weight(1f).padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                WindowText("仅用自定义音源", ink, 15, FontWeight.Medium, lineHeight = 22)
-                WindowText("只从下方已启用的音源取歌", ink.copy(alpha = .55f), 12, lineHeight = 18)
-            }
-            Switch(checked = customOnly, onCheckedChange = { value ->
-                runCatching { bridge.setCustomSourceOnly(value) }
-                reload()
-            })
-        }
-
         // 导入按钮
         val importInteraction = remember { MutableInteractionSource() }
         Row(
