@@ -44,9 +44,9 @@ impl YoluBridge for MockBridge {
     fn activate_license(&self, arg0: String) -> Result<LicenseSnapshot, BridgeError> { Ok(LicenseSnapshot::default()) }
     fn add_music_folder(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
     fn ai_status(&self) -> Result<AiSnapshot, BridgeError> { Ok(self.ai.clone()) }
-    fn analyze_ai_cadence_lyrics(&self, arg0: String, arg1: Vec<LyricLine>) -> Result<Vec<CadenceLineRecord>, BridgeError> { Ok(Vec<CadenceLineRecord>::default()) }
+    fn analyze_ai_cadence_lyrics(&self, arg0: String, arg1: Vec<LyricLine>) -> Result<Vec<CadenceLineRecord>, BridgeError> { Ok(Vec::new()) }
     fn append_to_queue(&self, arg0: Vec<LibraryTrack>) -> Result<i32, BridgeError> { Ok(i32::default()) }
-    fn artwork(&self) -> Result<Vec<u8>, BridgeError> { Ok(Vec<u8>::default()) }
+    fn artwork(&self) -> Result<Vec<u8>, BridgeError> { Ok(Vec::new()) }
     fn audio_output(&self) -> Result<AudioOutputSnapshot, BridgeError> { Ok(AudioOutputSnapshot::default()) }
     fn audio_pipeline(&self) -> Result<AudioPipelineSnapshot, BridgeError> { Ok(AudioPipelineSnapshot::default()) }
     fn audio_quality(&self) -> Result<String, BridgeError> { Ok(String::default()) }
@@ -89,11 +89,11 @@ impl YoluBridge for MockBridge {
     fn cover_lookup(&self, arg0: String) -> Result<CoverLookup, BridgeError> { Ok(CoverLookup::default()) }
     fn create_playlist(&self, arg0: String, arg1: String) -> Result<CollectionCard, BridgeError> { Ok(CollectionCard::default()) }
     fn current_beat_map(&self) -> Result<BeatMapSnapshot, BridgeError> { Ok(BeatMapSnapshot::default()) }
-    fn current_chorus_ranges(&self) -> Result<Vec<ChorusSegment>, BridgeError> { Ok(Vec<ChorusSegment>::default()) }
+    fn current_chorus_ranges(&self) -> Result<Vec<ChorusSegment>, BridgeError> { Ok(Vec::new()) }
     fn current_lyrics_lines(&self) -> Result<Vec<LyricLine>, BridgeError> { Ok(self.lyrics.lines.clone()) }
     fn current_lyrics_source(&self) -> Result<LyricsSourceInfo, BridgeError> { Ok(LyricsSourceInfo::default()) }
-    fn current_section_markers(&self) -> Result<Vec<f64>, BridgeError> { Ok(Vec<f64>::default()) }
-    fn current_song_sections(&self) -> Result<Vec<SongSectionRecord>, BridgeError> { Ok(Vec<SongSectionRecord>::default()) }
+    fn current_section_markers(&self) -> Result<Vec<f64>, BridgeError> { Ok(Vec::new()) }
+    fn current_song_sections(&self) -> Result<Vec<SongSectionRecord>, BridgeError> { Ok(Vec::new()) }
     fn custom_sources_snapshot(&self) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(self.sources.clone()) }
     fn cycle_repeat(&self) -> Result<RepeatMode, BridgeError> { let mut p = self.playback.lock().unwrap(); p.repeat_mode = match p.repeat_mode { RepeatMode::Off => RepeatMode::One, RepeatMode::One => RepeatMode::All, RepeatMode::All => RepeatMode::Shuffle, RepeatMode::Shuffle => RepeatMode::Off }; Ok(p.repeat_mode) }
     fn dark_theme(&self) -> Result<bool, BridgeError> { Ok(true) }
@@ -101,9 +101,9 @@ impl YoluBridge for MockBridge {
     fn diagnostic_log_stats(&self) -> Result<DiagnosticLogStats, BridgeError> { Ok(DiagnosticLogStats::default()) }
     fn download_directory(&self) -> Result<String, BridgeError> { Ok(String::default()) }
     fn download_online_track(&self, arg0: LibraryTrack, arg1: String) -> Result<String, BridgeError> { Ok(String::default()) }
-    fn download_tasks(&self) -> Result<Vec<DownloadTask>, BridgeError> { Ok(Vec<DownloadTask>::default()) }
+    fn download_tasks(&self) -> Result<Vec<DownloadTask>, BridgeError> { Ok(Vec::new()) }
     fn enqueue_next(&self, arg0: Vec<LibraryTrack>) -> Result<(), BridgeError> { Ok(()) }
-    fn explore_tracks(&self, arg0: String) -> Result<Vec<ExploreCard>, BridgeError> { Ok(Vec<ExploreCard>::default()) }
+    fn explore_tracks(&self, arg0: String) -> Result<Vec<ExploreCard>, BridgeError> { Ok(Vec::new()) }
     fn export_diagnostic_log(&self, arg0: String) -> Result<String, BridgeError> { Ok(String::default()) }
     fn extract_ai_cover_accent(&self, arg0: String, arg1: Vec<u8>) -> Result<u32, BridgeError> { Ok(u32::default()) }
     fn home_snapshot(&self, arg0: String) -> Result<HomeSnapshot, BridgeError> { Ok(self.home.clone()) }
@@ -111,7 +111,7 @@ impl YoluBridge for MockBridge {
     fn import_custom_source_text(&self, arg0: String) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(CustomSourcesSnapshot::default()) }
     fn import_custom_source_url(&self, arg0: String) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(CustomSourcesSnapshot::default()) }
     fn install_ai_asset(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
-    fn install_monet_mask_filter(&self, arg0: MonetMaskFilter) -> Result<(), BridgeError> { Ok(()) }
+    fn install_monet_mask_filter(&self, arg0: std::sync::Arc<dyn MonetMaskFilter>) -> Result<(), BridgeError> { Ok(()) }
     fn install_nebbia_strokes(&self, arg0: Vec<u8>) -> Result<bool, BridgeError> { Ok(bool::default()) }
     fn is_cadence_ready(&self) -> Result<bool, BridgeError> { Ok(bool::default()) }
     fn is_owned_playlist(&self, arg0: String) -> Result<bool, BridgeError> { Ok(bool::default()) }
@@ -120,37 +120,37 @@ impl YoluBridge for MockBridge {
     fn language_preference(&self) -> Result<String, BridgeError> { Ok(String::default()) }
     fn like_comment(&self, arg0: String, arg1: String, arg2: String, arg3: bool) -> Result<(), BridgeError> { Ok(()) }
     fn like_song(&self, arg0: String, arg1: String, arg2: bool) -> Result<(), BridgeError> { Ok(()) }
-    fn liked_song_ids(&self, arg0: String) -> Result<Vec<String>, BridgeError> { Ok(Vec<String>::default()) }
+    fn liked_song_ids(&self, arg0: String) -> Result<Vec<String>, BridgeError> { Ok(Vec::new()) }
     fn login_phone(&self, arg0: String, arg1: String, arg2: String, arg3: PhoneDeviceInfo) -> Result<SessionSnapshot, BridgeError> { Ok(SessionSnapshot::default()) }
     fn login_snapshot(&self) -> Result<LoginSnapshot, BridgeError> { Ok(LoginSnapshot::default()) }
     fn lyrics(&self) -> Result<LyricSnapshot, BridgeError> { Ok(self.lyrics.clone()) }
-    fn monet_landscape_layout(&self, arg0: f32, arg1: f32, arg2: f32, arg3: f32, arg4: f32, arg5: f32) -> Result<Vec<f32>, BridgeError> { Ok(Vec<f32>::default()) }
-    fn monet_ticker_bounds(&self) -> Result<Vec<f32>, BridgeError> { Ok(Vec<f32>::default()) }
-    fn monet_ticker_lines(&self) -> Result<Vec<MonetTickerLine>, BridgeError> { Ok(Vec<MonetTickerLine>::default()) }
+    fn monet_landscape_layout(&self, arg0: f32, arg1: f32, arg2: f32, arg3: f32, arg4: f32, arg5: f32) -> Result<Vec<f32>, BridgeError> { Ok(Vec::new()) }
+    fn monet_ticker_bounds(&self) -> Result<Vec<f32>, BridgeError> { Ok(Vec::new()) }
+    fn monet_ticker_lines(&self) -> Result<Vec<MonetTickerLine>, BridgeError> { Ok(Vec::new()) }
     fn move_custom_source(&self, arg0: String, arg1: i32) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(CustomSourcesSnapshot::default()) }
     fn move_queue_item(&self, arg0: i32, arg1: i32) -> Result<(), BridgeError> { Ok(()) }
     fn music_folder(&self) -> Result<String, BridgeError> { Ok(String::default()) }
     fn music_folders(&self) -> Result<Vec<String>, BridgeError> { Ok(vec!["/storage/emulated/0/Music".into()]) }
     fn next(&self) -> Result<(), BridgeError> { let mut p = self.playback.lock().unwrap(); let last = p.queue_length.saturating_sub(1); let n = (p.queue_index + 1).min(last.max(0)); p.queue_index = n; if let Some(t) = self.tracks.get(n as usize) { p.title = t.title.clone(); p.artist = t.artist.clone(); p.duration_seconds = t.duration_seconds; p.position_seconds = 0.0; p.has_next = (n as usize + 1) < self.tracks.len(); p.has_previous = n > 0; } Ok(()) }
     fn output_mode(&self) -> Result<String, BridgeError> { Ok(String::default()) }
-    fn owned_playlists(&self, arg0: String) -> Result<Vec<CollectionCard>, BridgeError> { Ok(Vec<CollectionCard>::default()) }
+    fn owned_playlists(&self, arg0: String) -> Result<Vec<CollectionCard>, BridgeError> { Ok(Vec::new()) }
     fn pause(&self) -> Result<(), BridgeError> { self.playback.lock().unwrap().state = TransportState::Paused; Ok(()) }
-    fn personal_fm(&self) -> Result<Vec<LibraryTrack>, BridgeError> { Ok(Vec<LibraryTrack>::default()) }
+    fn personal_fm(&self) -> Result<Vec<LibraryTrack>, BridgeError> { Ok(Vec::new()) }
     fn platforms(&self) -> Result<Vec<PlatformInfo>, BridgeError> { Ok(self.platforms.clone()) }
     fn play(&self) -> Result<(), BridgeError> { self.playback.lock().unwrap().state = TransportState::Playing; Ok(()) }
-    fn play_history(&self) -> Result<Vec<LibraryTrack>, BridgeError> { Ok(Vec<LibraryTrack>::default()) }
+    fn play_history(&self) -> Result<Vec<LibraryTrack>, BridgeError> { Ok(Vec::new()) }
     fn play_index(&self, arg0: i32) -> Result<(), BridgeError> { let mut p = self.playback.lock().unwrap(); if let Some(t) = self.tracks.get(arg0 as usize) { *p = PlaybackSnapshot { title: t.title.clone(), artist: t.artist.clone(), album: t.album.clone(), duration_seconds: t.duration_seconds, state: TransportState::Playing, queue_index: arg0, queue_length: self.tracks.len() as i32, has_next: (arg0 as usize + 1) < self.tracks.len(), has_previous: arg0 > 0, ..p.clone() }; } Ok(()) }
     fn play_library(&self, arg0: i32) -> Result<(), BridgeError> { Ok(()) }
     fn play_single_track(&self, arg0: LibraryTrack) -> Result<(), BridgeError> { Ok(()) }
     fn play_tracks(&self, arg0: Vec<LibraryTrack>, arg1: i32) -> Result<(), BridgeError> { Ok(()) }
     fn playback_cover(&self, arg0: String, arg1: String) -> Result<CoverLookup, BridgeError> { Ok(CoverLookup::default()) }
     fn previous(&self) -> Result<(), BridgeError> { let mut p = self.playback.lock().unwrap(); let n = (p.queue_index - 1).max(0); p.queue_index = n; if let Some(t) = self.tracks.get(n as usize) { p.title = t.title.clone(); p.artist = t.artist.clone(); p.duration_seconds = t.duration_seconds; p.position_seconds = 0.0; p.has_next = (n as usize + 1) < self.tracks.len(); p.has_previous = n > 0; } Ok(()) }
-    fn probe_current_track_qualities(&self) -> Result<Vec<QualityProbeItem>, BridgeError> { Ok(Vec<QualityProbeItem>::default()) }
+    fn probe_current_track_qualities(&self) -> Result<Vec<QualityProbeItem>, BridgeError> { Ok(Vec::new()) }
     fn probe_custom_sources(&self) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(CustomSourcesSnapshot::default()) }
     fn prune_disk_cache(&self) -> Result<(), BridgeError> { Ok(()) }
     fn queue(&self) -> Result<Vec<LibraryTrack>, BridgeError> { Ok(self.tracks.clone()) }
     fn record_crash(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
-    fn recorder_packages(&self) -> Result<Vec<String>, BridgeError> { Ok(Vec<String>::default()) }
+    fn recorder_packages(&self) -> Result<Vec<String>, BridgeError> { Ok(Vec::new()) }
     fn remove_ai_asset(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
     fn remove_custom_source(&self, arg0: String) -> Result<CustomSourcesSnapshot, BridgeError> { Ok(CustomSourcesSnapshot::default()) }
     fn remove_music_folder(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
@@ -199,7 +199,7 @@ impl YoluBridge for MockBridge {
     fn set_system_locale(&self, arg0: String) -> Result<(), BridgeError> { Ok(()) }
     fn set_system_muted(&self, arg0: bool) -> Result<(), BridgeError> { Ok(()) }
     fn set_volume(&self, arg0: f32) -> Result<(), BridgeError> { self.playback.lock().unwrap().volume = arg0; Ok(()) }
-    fn signed_in_accounts(&self) -> Result<Vec<AccountSummary>, BridgeError> { Ok(Vec<AccountSummary>::default()) }
+    fn signed_in_accounts(&self) -> Result<Vec<AccountSummary>, BridgeError> { Ok(Vec::new()) }
     fn sleep_timer(&self) -> Result<SleepTimerSnapshot, BridgeError> { Ok(SleepTimerSnapshot::default()) }
     fn start_free_trial(&self) -> Result<LicenseSnapshot, BridgeError> { Ok(LicenseSnapshot::default()) }
     fn start_scan(&self) -> Result<(), BridgeError> { Ok(()) }
@@ -239,16 +239,16 @@ impl Default for MockWallBoard {
 impl WallBoard for MockWallBoard {
     fn begin_flip(&mut self, arg0: f32, arg1: f32, arg2: f64) { let _ = (&arg0, &arg1, &arg2); }
     fn begin_wave(&mut self, arg0: f64) { let _ = (&arg0); }
-    fn clear_shift(&mut self) { let _ = &mut self; }
+    fn clear_shift(&mut self) {  }
     fn frame(&mut self, arg0: f64) -> bool { let _ = (&arg0); false }
     fn hit(&mut self, arg0: f32, arg1: f32, arg2: i32) -> i32 { let _ = (&arg0, &arg1, &arg2); Default::default() }
-    fn pan_x(&mut self) -> f32 { let _ = &mut self; Default::default() }
-    fn pan_y(&mut self) -> f32 { let _ = &mut self; Default::default() }
+    fn pan_x(&mut self) -> f32 {  Default::default() }
+    fn pan_y(&mut self) -> f32 {  Default::default() }
     fn placed(&mut self, arg0: i32, arg1: f64, arg2: bool) -> Vec<PlacedTile> { let _ = (&arg0, &arg1, &arg2); Default::default() }
     fn pointer_down(&mut self, arg0: f32, arg1: f32, arg2: f64) { let _ = (&arg0, &arg1, &arg2); }
     fn pointer_move(&mut self, arg0: f32, arg1: f32, arg2: f64) -> bool { let _ = (&arg0, &arg1, &arg2); false }
     fn pointer_up(&mut self, arg0: f64) -> PointerEnd { let _ = (&arg0); Default::default() }
-    fn pose(&mut self, arg0: f32, arg1: f32, arg2: f32, arg3: f32, arg4: f64, arg5: bool) -> WallPose { let _ = (&arg0, &arg1, &arg2, &arg3, &arg4, &arg5); self.pose }
+    fn pose(&mut self, arg0: f32, arg1: f32, arg2: f32, arg3: f32, arg4: f64, arg5: bool) -> WallPose { let _ = (&arg0, &arg1, &arg2, &arg3, &arg4, &arg5); self.pose.clone() }
     fn resize(&mut self, arg0: f32, arg1: f32) { let _ = (&arg0, &arg1); }
     fn shift_running(&mut self, arg0: f64) -> bool { let _ = (&arg0); false }
     fn tiles(&mut self, arg0: i32) -> Vec<WallTile> { let _ = (&arg0); Default::default() }

@@ -151,7 +151,7 @@ pub trait YoluBridge: Send + Sync + 'static {
     /// Kotlin `installAiAsset`
     fn install_ai_asset(&self, arg0: String) -> Result<(), BridgeError>;
     /// Kotlin `installMonetMaskFilter`
-    fn install_monet_mask_filter(&self, arg0: MonetMaskFilter) -> Result<(), BridgeError>;
+    fn install_monet_mask_filter(&self, arg0: std::sync::Arc<dyn MonetMaskFilter>) -> Result<(), BridgeError>;
     /// Kotlin `installNebbiaStrokes`
     fn install_nebbia_strokes(&self, arg0: Vec<u8>) -> Result<bool, BridgeError>;
     /// Kotlin `isCadenceReady`

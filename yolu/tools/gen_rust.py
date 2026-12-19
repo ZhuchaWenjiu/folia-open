@@ -74,7 +74,10 @@ def rust_type(desc, elem=None):
         assert elem, 'list element unknown'
         return f'Vec<{elem}>'
     if desc.startswith('Lio/github/techuouo520/folia/bridge/'):
-        return desc.split('/')[-1][:-1]
+        name = desc.split('/')[-1][:-1]
+        if name == 'MonetMaskFilter':
+            return 'std::sync::Arc<dyn MonetMaskFilter>'
+        return name
     raise KeyError(desc)
 
 
@@ -116,6 +119,14 @@ types += [
     '    None,',
     '    Click { x: f32, y: f32 },',
     '    Drag,',
+    '}',
+    '',
+]
+
+types += [
+    '/// Callback interface `MonetMaskFilter` (v0.1.5: single method `blur`).',
+    'pub trait MonetMaskFilter: Send + Sync + \'static {',
+    '    fn blur(&self, pixels: Vec<u8>, width: i32, height: i32, radius: f32) -> MonetFilteredMask;',
     '}',
     '',
 ]
@@ -220,7 +231,14 @@ for m in API['objects']['YoluBridgeInterface']:
     sig_params = ', '.join((['&self'] + params))
     bridge.append(f'    /// Kotlin `{rname}`')
     bridge.append(f'    fn {rn}({sig_params}) -> Result<{ret}, BridgeError>;')
-    body = OVERRIDES.get(rn, f'Ok({ret}::default())' if ret != '()' else 'Ok(())')
+    if rn in OVERRIDES:
+        body = OVERRIDES[rn]
+    elif ret == '()':
+        body = 'Ok(())'
+    elif ret.startswith('Vec<'):
+        body = 'Ok(Vec::new())'
+    else:
+        body = f'Ok({ret}::default())'
     mock.append(f'    fn {rn}(&self, ' + ', '.join(f'arg{i}: {rust_type(p, METHOD_LIST.get((rn, i)))}' for i, p in enumerate(m['params'])) + f') -> Result<{ret}, BridgeError> {{ {body} }}' if m['params'] else
                 f'    fn {rn}(&self) -> Result<{ret}, BridgeError> {{ {body} }}')
 
@@ -259,7 +277,7 @@ for m in API['objects']['WallBoardInterface']:
     ps = ', '.join(f'arg{i}: {rust_type(p, METHOD_LIST.get((rn, i)))}' for i, p in enumerate(m['params']))
     ret = rust_type(m['ret'], METHOD_LIST.get((rn, 'ret')))
     if rn == 'pose':
-        body = 'self.pose'
+        body = 'self.pose.clone()'
     elif ret == '()':
         body = '()'
     elif ret == 'bool':
@@ -269,7 +287,7 @@ for m in API['objects']['WallBoardInterface']:
     else:
         body = 'Default::default()'
     sig = f'&mut self, {ps}' if ps else '&mut self'
-    silence = 'let _ = (' + ', '.join(f'&arg{i}' for i in range(len(m['params']))) + ');' if m['params'] else 'let _ = &mut self;'
+    silence = ('let _ = (' + ', '.join(f'&arg{i}' for i in range(len(m['params']))) + ');') if m['params'] else ''
     if ret == '()':
         mock.append(f'    fn {rn}({sig}) {{ {silence} }}')
     else:

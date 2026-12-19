@@ -181,6 +181,11 @@ pub enum PointerEnd {
     Drag,
 }
 
+/// Callback interface `MonetMaskFilter` (v0.1.5: single method `blur`).
+pub trait MonetMaskFilter: Send + Sync + 'static {
+    fn blur(&self, pixels: Vec<u8>, width: i32, height: i32, radius: f32) -> MonetFilteredMask;
+}
+
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct AccountProfileSnapshot {
     pub create_days: i64,
