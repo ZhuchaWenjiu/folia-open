@@ -22,7 +22,7 @@ pub fn alpha(c: Color, a: f32) -> Color {
 pub fn card(_theme: &iced::Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(CARD)),
-        border: iced::border::rounded(18),
+        border: iced::border::rounded(18.0),
         ..Default::default()
     }
 }
@@ -30,7 +30,7 @@ pub fn card(_theme: &iced::Theme) -> container::Style {
 pub fn card_hi(_theme: &iced::Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(CARD_HI)),
-        border: iced::border::rounded(14),
+        border: iced::border::rounded(14.0),
         ..Default::default()
     }
 }
@@ -38,7 +38,7 @@ pub fn card_hi(_theme: &iced::Theme) -> container::Style {
 pub fn pill(_theme: &iced::Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(PILL)),
-        border: iced::border::rounded(999),
+        border: iced::border::rounded(999.0),
         ..Default::default()
     }
 }
@@ -46,7 +46,7 @@ pub fn pill(_theme: &iced::Theme) -> container::Style {
 pub fn accent_pill(_theme: &iced::Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(ACCENT_DIM)),
-        border: iced::border::rounded(999),
+        border: iced::border::rounded(999.0),
         ..Default::default()
     }
 }

@@ -16,7 +16,7 @@ fn search_pill() -> Element<'static, Message> {
 
 fn rec_card(card: &CollectionCard, index: usize) -> Element<'static, Message> {
     let tile: Element<'static, Message> = column![
-        cover_box(112.0, index, 14),
+        cover_box(112.0, index, 14.0),
         text(card.title.clone()).size(11).color(theme::TEXT),
         text(card.subtitle.clone()).size(10).color(theme::FAINT),
     ]
@@ -28,7 +28,7 @@ fn rec_card(card: &CollectionCard, index: usize) -> Element<'static, Message> {
         .style(|_t: &iced::Theme, _s: button::Status| button::Style {
             background: None,
             text_color: theme::TEXT,
-            border: theme::rounded(14),
+            border: theme::rounded(14.0),
             ..Default::default()
         })
         .on_press(Message::PlayIndex(index))

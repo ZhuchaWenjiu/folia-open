@@ -66,7 +66,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
                 .height(Length::Fixed(6.0 + 30.0 * amp.clamp(0.0, 1.0)))
                 .style(|_| container::Style {
                     background: Some(Background::Color(theme::ALPHA_ACCENT)),
-                    border: theme::rounded(2),
+                    border: theme::rounded(2.0),
                     ..Default::default()
                 })
                 .into()

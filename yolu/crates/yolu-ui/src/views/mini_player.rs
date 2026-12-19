@@ -17,12 +17,12 @@ pub fn view(app: &App) -> Element<'_, Message> {
     };
 
     let top = row![
-        button(cover_box(44.0, 0, 10))
+        button(cover_box(44.0, 0, 10.0))
             .padding(0)
             .style(|_t: &iced::Theme, _s: button::Status| button::Style {
                 background: None,
                 text_color: theme::TEXT,
-                border: theme::rounded(10),
+                border: theme::rounded(10.0),
                 ..Default::default()
             })
             .on_press(Message::OpenLyrics),
@@ -44,7 +44,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
         .style(|_t: &iced::Theme| progress_bar::Style {
             background: Background::Color(theme::CARD_HI),
             bar: Background::Color(theme::ACCENT),
-            border: theme::rounded(2),
+            border: theme::rounded(2.0),
         });
 
     let timeline = row![
@@ -67,7 +67,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
             .style(|_t: &iced::Theme, _s: button::Status| button::Style {
                 background: Some(Background::Color(theme::TEXT)),
                 text_color: theme::BG,
-                border: theme::rounded(999),
+                border: theme::rounded(999.0),
                 ..Default::default()
             })
             .on_press(Message::TogglePlay),

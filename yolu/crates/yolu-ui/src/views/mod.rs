@@ -47,7 +47,7 @@ pub fn circle_btn(label: &'static str, message: Message) -> Element<'static, Mes
         .style(|_theme: &iced::Theme, _status: button::Status| button::Style {
             background: Some(Background::Color(theme::CARD_HI)),
             text_color: theme::TEXT,
-            border: theme::rounded(999),
+            border: theme::rounded(999.0),
             ..Default::default()
         })
         .on_press(message)
@@ -61,7 +61,7 @@ pub fn ghost_btn(label: &'static str, message: Message) -> Element<'static, Mess
         .style(|_theme: &iced::Theme, _status: button::Status| button::Style {
             background: None,
             text_color: theme::MUTED,
-            border: theme::rounded(8),
+            border: theme::rounded(8.0),
             ..Default::default()
         })
         .on_press(message)
@@ -76,7 +76,7 @@ pub fn pill(label: impl Into<String>, selected: bool, message: Message) -> Eleme
         .style(move |_theme: &iced::Theme, _status: button::Status| button::Style {
             background: Some(Background::Color(if selected { theme::PILL } else { theme::CARD })),
             text_color: if selected { theme::TEXT } else { theme::MUTED },
-            border: theme::rounded(999),
+            border: theme::rounded(999.0),
             ..Default::default()
         })
         .on_press(message)
@@ -126,7 +126,7 @@ pub fn explore_grid(snapshot: &HomeSnapshot, section: &str) -> Element<'static, 
     for card in snapshot.cards.iter().filter(|c| c.subtitle == section) {
         let w = 110.0;
         let tile = iced::widget::column![
-            cover_box(w, n, 12),
+            cover_box(w, n, 12.0),
             text(card.title.clone()).size(11).color(theme::TEXT),
         ]
         .spacing(4)
