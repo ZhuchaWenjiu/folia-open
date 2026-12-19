@@ -1,0 +1,157 @@
+// Demo data mirroring the user's v0.1.5 screen recording (baseline/recording/frames).
+
+fn demo_tracks() -> Vec<LibraryTrack> {
+    vec![
+        LibraryTrack {
+            id: 1, title: "以爱为囚".into(), artist: "满舒克".into(), album: "以爱为囚".into(),
+            album_artist: "满舒克".into(), provider: "netease".into(), online_id: "1901371647".into(),
+            duration_seconds: 197.0, bitrate: 320, sample_rate: 44100, bit_depth: 16,
+            format: "mp3".into(), has_cover: true, cover_url: String::new(), ..Default::default()
+        },
+        LibraryTrack {
+            id: 2, title: "Drive You Home".into(), artist: "王嘉尔 / Internet Money".into(),
+            album: "Drive You Home".into(), album_artist: "王嘉尔".into(), provider: "netease".into(),
+            online_id: "1866606946".into(), duration_seconds: 198.0, bitrate: 320, sample_rate: 44100,
+            bit_depth: 16, format: "mp3".into(), has_cover: true, cover_url: String::new(), ..Default::default()
+        },
+        LibraryTrack {
+            id: 3, title: "我要找到你".into(), artist: "冯提莫".into(), album: "我要找到你".into(),
+            provider: "netease".into(), duration_seconds: 233.0, bitrate: 320, sample_rate: 44100,
+            bit_depth: 16, format: "mp3".into(), has_cover: true, ..Default::default()
+        },
+        LibraryTrack {
+            id: 4, title: "天公不作美".into(), artist: "Stake".into(), album: "天公不作美".into(),
+            provider: "netease".into(), duration_seconds: 214.0, bitrate: 320, sample_rate: 44100,
+            bit_depth: 16, format: "mp3".into(), has_cover: true, ..Default::default()
+        },
+        LibraryTrack {
+            id: 5, title: "大雾".into(), artist: "未知歌手".into(), album: "大雾".into(),
+            provider: "netease".into(), duration_seconds: 241.0, bitrate: 320, sample_rate: 44100,
+            bit_depth: 16, format: "mp3".into(), has_cover: true, ..Default::default()
+        },
+    ]
+}
+
+fn demo_playback() -> PlaybackSnapshot {
+    PlaybackSnapshot {
+        title: "以爱为囚".into(), artist: "满舒克".into(), album: "以爱为囚".into(),
+        provider: "netease".into(), online_id: "1901371647".into(), track_id: 1,
+        duration_seconds: 197.0, position_seconds: 14.0, volume: 1.0,
+        state: TransportState::Playing, repeat_mode: RepeatMode::All,
+        queue_index: 0, queue_length: 5, queue_generation: 1,
+        has_next: true, has_previous: false, loading: false,
+        current_lyric: "去向往的远方".into(), ..Default::default()
+    }
+}
+
+fn demo_home() -> HomeSnapshot {
+    let rec = |key: &str, title: &str, sub: &str, count: i32| CollectionCard {
+        key: key.into(), title: title.into(), subtitle: sub.into(), kind: "playlist".into(),
+        cover_url: String::new(), track_count: count,
+    };
+    let ex = |key: &str, title: &str, sub: &str, section: &str, section_title: &str, artist: &str, idx: i32| ExploreCard {
+        key: key.into(), title: title.into(), subtitle: sub.into(), cover_url: String::new(),
+        artists: vec![ExploreArtist { key: artist.into(), name: artist.into() }],
+        playable: true, section: section.into(), section_title: section_title.into(),
+        track_index: idx, album_key: String::new(),
+    };
+    HomeSnapshot {
+        loading: false,
+        error: String::new(),
+        cards: vec![
+            rec("rec-1", "当季候风吹起｜有些歌只属于这个季节", "推荐歌单", 30),
+            rec("rec-2", "中文超强踩点健身跑步BGM", "推荐歌单", 42),
+            rec("rec-3", "打火影时听的歌", "推荐歌单", 24),
+            rec("multi-1", "两岸·谢谢一辈子·把烦恼带走", "多元旋律之旅", 12),
+            rec("radar-1", "华语私人订制", "网易云音乐的雷达歌单", 30),
+            rec("radar-2", "时光雷达", "网易云音乐的雷达歌单", 30),
+            rec("radar-3", "乐迷雷达", "网易云音乐的雷达歌单", 30),
+            rec("scene-1", "晚餐音乐时光", "专属场景歌单", 20),
+            rec("scene-2", "时光点唱机", "专属场景歌单", 25),
+            rec("scene-3", "阅读好时光", "专属场景歌单", 18),
+        ],
+        explore: vec![
+            ex("multi-1", "多元旋律之旅", "两岸·谢谢一辈子·把烦恼带走", "multi", "多元旋律之旅", "两岸", 0),
+            ex("multi-2", "新歌新碟", "Free-Out 2026 Cypher·东方·不要逼", "new", "新歌新碟", "东方", 1),
+            ex("radar-1", "听你爱的《Drive You Home》", "时光雷达", "radar", "网易云音乐的雷达歌单", "王嘉尔 / Internet Money", 2),
+            ex("radar-2", "听你爱的越来越不懂", "华语私人订制", "radar", "网易云音乐的雷达歌单", "蔡健雅", 3),
+            ex("scene-1", "晚餐音乐时光", "享受美味少不了音乐", "scene", "专属场景歌单", "满舒克", 4),
+        ],
+        session: demo_session(),
+    }
+}
+
+fn demo_session() -> SessionSnapshot {
+    SessionSnapshot { avatar_url: String::new(), nickname: String::new(), phase: SessionPhase::SignedOut, provider: String::new(), user_id: String::new() }
+}
+
+fn demo_lyrics() -> LyricSnapshot {
+    let word = |text: &str, start: f64, end: f64| LyricWord { text: text.into(), start_seconds: start, end_seconds: end };
+    let line = |text: &str, start: f64, end: f64, words: Vec<LyricWord>| LyricLine { text: text.into(), start_seconds: start, end_seconds: end, words };
+    let lines = vec![
+        line("还任凭命运的", 0.0, 4.0, vec![word("还", 0.0, 0.8), word("任凭", 0.8, 2.2), word("命运的", 2.2, 4.0)]),
+        line("无止尽的一场噩梦", 4.0, 9.0, vec![word("无止尽的", 4.0, 6.0), word("一场", 6.0, 7.2), word("噩梦", 7.2, 9.0)]),
+        line("怎么敢奢求你能够懂", 9.0, 14.0, vec![word("怎么敢", 9.0, 10.5), word("奢求", 10.5, 11.8), word("你能够懂", 11.8, 14.0)]),
+        line("去向往的远方", 14.0, 19.0, vec![word("去向往的", 14.0, 16.0), word("远方", 16.0, 19.0)]),
+        line("怎么可能开口说我没爱上你", 19.0, 25.0, vec![word("怎么可能", 19.0, 21.0), word("开口说", 21.0, 22.5), word("我没爱上你", 22.5, 25.0)]),
+        line("别让它碎后拼凑", 25.0, 30.0, vec![word("别让它", 25.0, 26.5), word("碎后", 26.5, 28.0), word("拼凑", 28.0, 30.0)]),
+    ];
+    LyricSnapshot { line_index: 0, lines, word_index: 0 }
+}
+
+fn demo_platforms() -> Vec<PlatformInfo> {
+    let p = |id: &str, name: &str, short: &str, letter: &str, color: i32| PlatformInfo {
+        id: id.into(), name: name.into(), short_name: short.into(), letter: letter.into(),
+        color, login_title: format!("登录{name}"), login_note: String::new(),
+    };
+    vec![
+        p("netease", "网易云音乐", "网易云", "网", 0xFFD33A2C),
+        p("kugou", "酷狗音乐", "酷狗", "酷", 0xFF2E7CF6),
+        p("qq", "QQ音乐", "QQ音乐", "Q", 0xFFF7D046),
+        p("bodian", "波点音乐", "波点", "波", 0xFF3ED6A8),
+    ]
+}
+
+fn demo_sources() -> CustomSourcesSnapshot {
+    let s = |id: &str, name: &str, ver: &str, enabled: bool, status: &str, latency: i32| CustomSourceItem {
+        id: id.into(), name: name.into(), version: ver.into(), enabled, status: status.into(),
+        latency_ms: latency, author: String::new(), description: String::new(),
+        platforms: vec!["网易云".into(), "QQ".into(), "酷狗".into(), "酷我".into()],
+    };
+    CustomSourcesSnapshot {
+        custom_only: false,
+        items: vec![
+            s("xinglan", "星澜聚合音源", "v4.0.2", true, "可用", 120),
+            s("jiexiang", "杰翔聚合音源", "v2.3.0", true, "可用", 180),
+            s("fish", "fish_music", "v1.9.0", true, "不可用", 0),
+        ],
+    }
+}
+
+fn demo_ai() -> AiSnapshot {
+    let a = |key: &str, total: i64, installed: bool, downloading: bool, progress: i64| AiAssetSnapshot {
+        key: key.into(), total_bytes: total, downloaded_bytes: progress, installed,
+        downloading, disk_bytes: if installed { total } else { 0 }, error: String::new(),
+    };
+    AiSnapshot {
+        active_provider: "cpu".into(), provider_mode: "auto".into(),
+        runtime: a("onnxruntime", 8_300_000, false, false, 0),
+        beat_this: a("beat_this", 6_900_000, false, false, 0),
+        u2netp: a("u2netp", 3_700_000, false, false, 0),
+        cadence: a("cadence_tiny", 6_400_000, false, false, 0),
+        linkseg: a("linkseg", 1_200_000, false, false, 0),
+        cached_beats_count: 0, cached_cadence_count: 0, cached_cover_accents_count: 0, cached_sections_count: 0,
+        inference_threads: 4, max_inference_threads: 8, last_beat_info: String::new(),
+    }
+}
+
+fn demo_spectrum() -> Vec<f32> {
+    // Deterministic pseudo spectrum so the wave in the lyric page moves with playback.
+    (0..48).map(|i| {
+        let x = i as f32 / 48.0;
+        let env = (x * std::f32::consts::PI).sin().powf(0.6);
+        let a = ((i * 7) % 11) as f32 / 11.0;
+        let b = ((i * 13 + 5) % 7) as f32 / 7.0;
+        (env * (0.35 + 0.45 * a + 0.2 * b)).clamp(0.05, 1.0)
+    }).collect()
+}

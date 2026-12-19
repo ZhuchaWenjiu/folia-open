@@ -1,0 +1,60 @@
+# Compile-check the Rust rewrite skeleton of folia v0.1.5 (yolu/).
+# The skeleton's yolu-core crate is generated from the v0.1.5 APK (see yolu/tools),
+# and yolu-ui is an iced 0.14 prototype; this workflow is the build loop until the
+# rewrite is wired to the real UniFFI bridge.
+name: yolu-ci
+
+on:
+  push:
+    branches: [ yolu-rust ]
+    paths:
+      - 'yolu/**'
+      - '.github/workflows/yolu-ci.yml'
+  pull_request:
+    paths:
+      - 'yolu/**'
+      - '.github/workflows/yolu-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: yolu-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: yolu
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux libraries for iced / winit
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev \
+            libxrandr-dev libxi-dev libxcursor-dev libxinerama-dev libgl1-mesa-dev
+
+      - name: Install Rust 1.99.1
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99.1"
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "yolu -> target"
+
+      - name: cargo check
+        run: cargo check --workspace --all-targets
+
+      - name: cargo build (yolu-ui)
+        run: cargo build -p yolu-ui
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: yolu-ui-linux-x64
+          path: yolu/target/debug/yolu-ui
+          if-no-files-found: warn

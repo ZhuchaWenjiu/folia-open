@@ -1,0 +1,3448 @@
+{
+ "objects": {
+  "WallBoardInterface": [
+   {
+    "name": "beginFlip",
+    "ret": "V",
+    "params": [
+     "F",
+     "F",
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginWave",
+    "ret": "V",
+    "params": [
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "clearShift",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "frame",
+    "ret": "Z",
+    "params": [
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "hit",
+    "ret": "I",
+    "params": [
+     "F",
+     "F",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "panX",
+    "ret": "F",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "panY",
+    "ret": "F",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "placed",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "I",
+     "D",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "pointerDown",
+    "ret": "V",
+    "params": [
+     "F",
+     "F",
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "pointerMove",
+    "ret": "Z",
+    "params": [
+     "F",
+     "F",
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "pointerUp",
+    "ret": "Lio/github/techuouo520/folia/bridge/PointerEnd;",
+    "params": [
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "pose",
+    "ret": "Lio/github/techuouo520/folia/bridge/WallPose;",
+    "params": [
+     "F",
+     "F",
+     "F",
+     "F",
+     "D",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "resize",
+    "ret": "V",
+    "params": [
+     "F",
+     "F"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "shiftRunning",
+    "ret": "Z",
+    "params": [
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "tiles",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   }
+  ],
+  "YoluBridgeInterface": [
+   {
+    "name": "accountProfile",
+    "ret": "Lio/github/techuouo520/folia/bridge/AccountProfileSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "activateLicense",
+    "ret": "Lio/github/techuouo520/folia/bridge/LicenseSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "addMusicFolder",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "aiStatus",
+    "ret": "Lio/github/techuouo520/folia/bridge/AiSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "analyzeAiCadenceLyrics",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "appendToQueue-OGnWXxg",
+    "ret": "I",
+    "params": [
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "artwork",
+    "ret": "[B",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "audioOutput",
+    "ret": "Lio/github/techuouo520/folia/bridge/AudioOutputSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "audioPipeline",
+    "ret": "Lio/github/techuouo520/folia/bridge/AudioPipelineSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "audioQuality",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "audioQualityFor",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "audioSpectrum-WZ4Q5Ns",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginCollection",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginHome",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginLogin",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginLogout",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "beginLogoutProvider",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginSearch",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginSearchFiltered",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginUpdateCheck",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/UpdateSource;",
+     "Lio/github/techuouo520/folia/bridge/UpdateChannel;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "beginUpdateDownload",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cacheUsageBytes-s-VKNKU",
+    "ret": "J",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cachedAiCoverAccent-gbq4QnA",
+    "ret": "Lnw2;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "cancelDownload",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "cancelLogin",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cancelScan",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cancelSleepTimer",
+    "ret": "Lio/github/techuouo520/folia/bridge/SleepTimerSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "checkLicenseOffline",
+    "ret": "Lio/github/techuouo520/folia/bridge/LicenseSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "chorusIntensity",
+    "ret": "F",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cleanupOldUpdates",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "clearAiBeatCache",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearAiCadenceCache",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearAiCoverAccentCache",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearAiSectionsCache",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearDiagnosticLog",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearDiskCache-s-VKNKU",
+    "ret": "J",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearFinishedDownloads",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearLocalLicense",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearPlayHistory",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "clearQueue",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "collectionPage",
+    "ret": "Lio/github/techuouo520/folia/bridge/CollectionPage;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "collectionSubscribed",
+    "ret": "I",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "configureLicenseDevice",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "configureMonet",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/MonetOptions;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "configureNebbia",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/NebbiaOptions;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "cover",
+    "ret": "Lio/github/techuouo520/folia/bridge/CoverImage;",
+    "params": [
+     "J",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "coverLookup",
+    "ret": "Lio/github/techuouo520/folia/bridge/CoverLookup;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "createPlaylist",
+    "ret": "Lio/github/techuouo520/folia/bridge/CollectionCard;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "currentBeatMap",
+    "ret": "Lio/github/techuouo520/folia/bridge/BeatMapSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "currentChorusRanges",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "currentLyricsLines",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "currentLyricsSource",
+    "ret": "Lio/github/techuouo520/folia/bridge/LyricsSourceInfo;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "currentSectionMarkers",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "currentSongSections",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "customSourcesSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "cycleRepeat",
+    "ret": "Lio/github/techuouo520/folia/bridge/RepeatMode;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "darkTheme",
+    "ret": "Z",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "deletePlaylist",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "diagnosticLogStats",
+    "ret": "Lio/github/techuouo520/folia/bridge/DiagnosticLogStats;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "downloadDirectory",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "downloadOnlineTrack",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/LibraryTrack;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "downloadTasks",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "enqueueNext",
+    "ret": "V",
+    "params": [
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "exploreTracks",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "exportDiagnosticLog",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "extractAiCoverAccent-uT2Fmlo",
+    "ret": "Lnw2;",
+    "params": [
+     "Ljava/lang/String;",
+     "[B"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "homeSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/HomeSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "homeTab",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "importCustomSourceText",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "importCustomSourceUrl",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "installAiAsset",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "installMonetMaskFilter",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/MonetMaskFilter;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "installNebbiaStrokes",
+    "ret": "Z",
+    "params": [
+     "[B"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "isCadenceReady",
+    "ret": "Z",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "isOwnedPlaylist",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "isU2netpReady",
+    "ret": "Z",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "label",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "languagePreference",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "likeComment",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "likeSong",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "likedSongIds",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "loginPhone",
+    "ret": "Lio/github/techuouo520/folia/bridge/SessionSnapshot;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Lio/github/techuouo520/folia/bridge/PhoneDeviceInfo;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "loginSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/LoginSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "lyrics",
+    "ret": "Lio/github/techuouo520/folia/bridge/LyricSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "monetLandscapeLayout",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "F",
+     "F",
+     "F",
+     "F",
+     "F",
+     "F"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "monetTickerBounds",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "monetTickerLines",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "moveCustomSource-Qn1smSk",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/lang/String;",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "moveQueueItem",
+    "ret": "V",
+    "params": [
+     "I",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "musicFolder",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "musicFolders",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "next",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "outputMode",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "ownedPlaylists",
+    "ret": "Ljava/util/List;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "pause",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "personalFm",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "platforms",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "play",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "playHistory",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "playIndex",
+    "ret": "V",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "playLibrary",
+    "ret": "V",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "playSingleTrack",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/LibraryTrack;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "playTracks",
+    "ret": "V",
+    "params": [
+     "Ljava/util/List;",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "playbackCover",
+    "ret": "Lio/github/techuouo520/folia/bridge/CoverLookup;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "previous",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "probeCurrentTrackQualities",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "probeCustomSources",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "pruneDiskCache",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "queue",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "recordCrash",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "recorderPackages",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "removeAiAsset",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "removeCustomSource",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "removeMusicFolder",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "removeQueueItem",
+    "ret": "V",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "renameLocalTrack",
+    "ret": "Lio/github/techuouo520/folia/bridge/LibraryTrack;",
+    "params": [
+     "J",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "replyComment",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "requestCovers",
+    "ret": "V",
+    "params": [
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "resetUpdateState",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "retryDownload",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "retryMonetLyrics",
+    "ret": "V",
+    "params": [
+     "J",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "scanSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/ScanSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "searchSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/SearchSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "seedBundledSources",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "seek",
+    "ret": "V",
+    "params": [
+     "D"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "seekQueueItem",
+    "ret": "V",
+    "params": [
+     "D",
+     "J",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "selectMonet",
+    "ret": "V",
+    "params": [
+     "J",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "sendPhoneCode",
+    "ret": "Lio/github/techuouo520/folia/bridge/PhoneCodeResult;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Lio/github/techuouo520/folia/bridge/PhoneDeviceInfo;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "sessionSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/SessionSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "setAiProviderMode",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAiThreads-WZ4Q5Ns",
+    "ret": "V",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAudioCacheLimitGb-WZ4Q5Ns",
+    "ret": "V",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAudioDryFallback",
+    "ret": "V",
+    "params": [
+     "J",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAudioHeadroomReady",
+    "ret": "V",
+    "params": [
+     "J",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAudioQuality",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setAudioQualityFor",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setBassProcessing",
+    "ret": "V",
+    "params": [
+     "Z",
+     "F",
+     "F",
+     "F"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setCollectionSubscribed",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setCustomSourceEnabled",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Ljava/lang/String;",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setCustomSourceOnly",
+    "ret": "Lio/github/techuouo520/folia/bridge/CustomSourcesSnapshot;",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setDarkTheme",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setDiagnosticLogging",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setHomeTab",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setLanguagePreference",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setLowPowerAudio",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setLyricsBlur",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setLyricsStyle",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setMusicFolder",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setOutputMode",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setOutputVolume",
+    "ret": "V",
+    "params": [
+     "F"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setPreferGlesLyrics",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setPrefetchMode",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/PrefetchMode;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setRecordingSources",
+    "ret": "V",
+    "params": [
+     "Ljava/util/List;",
+     "Ljava/util/List;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setRepeat",
+    "ret": "V",
+    "params": [
+     "Lio/github/techuouo520/folia/bridge/RepeatMode;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setSleepTimerMinutes-qim9Vi0",
+    "ret": "Lio/github/techuouo520/folia/bridge/SleepTimerSnapshot;",
+    "params": [
+     "I",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setSleepTimerTracks-WZ4Q5Ns",
+    "ret": "Lio/github/techuouo520/folia/bridge/SleepTimerSnapshot;",
+    "params": [
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setSystemLocale",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setSystemMuted",
+    "ret": "V",
+    "params": [
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "setVolume",
+    "ret": "V",
+    "params": [
+     "F"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "signedInAccounts",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "sleepTimer",
+    "ret": "Lio/github/techuouo520/folia/bridge/SleepTimerSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "startFreeTrial",
+    "ret": "Lio/github/techuouo520/folia/bridge/LicenseSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "startScan",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "startScanWith",
+    "ret": "V",
+    "params": [
+     "Z",
+     "I",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "status",
+    "ret": "Lio/github/techuouo520/folia/bridge/PlaybackSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "stop",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "supportsComments",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "supportsCreatePlaylist",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "supportsDeletePlaylist",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "supportsPhoneLogin",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "supportsPlaylistMutations",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "switchCurrentLyricsSource-Qn1smSk",
+    "ret": "Lio/github/techuouo520/folia/bridge/LyricsSourceInfo;",
+    "params": [
+     "Ljava/lang/String;",
+     "I"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "switchProvider",
+    "ret": "Z",
+    "params": [
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "syncLicensePolicy",
+    "ret": "Lio/github/techuouo520/folia/bridge/LicenseSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "text",
+    "ret": "Ljava/lang/String;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "track",
+    "ret": "Lio/github/techuouo520/folia/bridge/LibraryTrack;",
+    "params": [
+     "J"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "trackCommentReplies-J_Ybq5k",
+    "ret": "Lio/github/techuouo520/folia/bridge/TrackCommentPage;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "I",
+     "I",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "trackComments-J_Ybq5k",
+    "ret": "Lio/github/techuouo520/folia/bridge/TrackCommentPage;",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "I",
+     "I",
+     "Ljava/lang/String;"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "tracks",
+    "ret": "Ljava/util/List;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "trimMemory",
+    "ret": "V",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "updatePlaylistTracks",
+    "ret": "V",
+    "params": [
+     "Ljava/lang/String;",
+     "Ljava/lang/String;",
+     "Ljava/util/List;",
+     "Z"
+    ],
+    "suspend": false
+   },
+   {
+    "name": "updateSnapshot",
+    "ret": "Lio/github/techuouo520/folia/bridge/UpdateSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "verifyLicenseOnline",
+    "ret": "Lio/github/techuouo520/folia/bridge/LicenseSnapshot;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "version",
+    "ret": "Ljava/lang/String;",
+    "params": [],
+    "suspend": false
+   },
+   {
+    "name": "volume",
+    "ret": "F",
+    "params": [],
+    "suspend": false
+   }
+  ]
+ },
+ "records": {
+  "AccountProfileSnapshot": [
+   {
+    "name": "createDays",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "followers",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "follows",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "level",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "levelProgress",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "listenSongs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "playlistCount",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "signature",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "totalListenSecs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "vipExpires",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "vipLabel",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "visitors",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "weekListenMins",
+    "type": "J",
+    "raw": "J"
+   }
+  ],
+  "AccountSummary": [
+   {
+    "name": "avatarUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "nickname",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "provider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "userId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "vip",
+    "type": "Z",
+    "raw": "Z"
+   }
+  ],
+  "AiAssetSnapshot": [
+   {
+    "name": "diskBytes",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "downloadedBytes",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "downloading",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "installed",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "totalBytes",
+    "type": "J",
+    "raw": "J"
+   }
+  ],
+  "AiSnapshot": [
+   {
+    "name": "activeProvider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "beatThis",
+    "type": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;"
+   },
+   {
+    "name": "cachedBeatsCount",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "cachedCadenceCount",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "cachedCoverAccentsCount",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "cachedSectionsCount",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "cadence",
+    "type": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;"
+   },
+   {
+    "name": "inferenceThreads",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "lastBeatInfo",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "linkseg",
+    "type": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;"
+   },
+   {
+    "name": "maxInferenceThreads",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "providerMode",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "runtime",
+    "type": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;"
+   },
+   {
+    "name": "u2netp",
+    "type": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/AiAssetSnapshot;"
+   }
+  ],
+  "AndroidSystemCleanable": [
+   {
+    "name": "cleanable",
+    "type": "Ljava/lang/ref/Cleaner$Cleanable;",
+    "raw": "Ljava/lang/ref/Cleaner$Cleanable;"
+   }
+  ],
+  "AndroidSystemCleaner": [
+   {
+    "name": "cleaner",
+    "type": "Ljava/lang/ref/Cleaner;",
+    "raw": "Ljava/lang/ref/Cleaner;"
+   }
+  ],
+  "AudioOutputSnapshot": [
+   {
+    "name": "device",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "error",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "ready",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "session",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "token",
+    "type": "J",
+    "raw": "J"
+   }
+  ],
+  "AudioPipelineSnapshot": [
+   {
+    "name": "active",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "actualPerf",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "actualQuality",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "actualSharing",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "backend",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "bufferFrames",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "burstFrames",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "outputSampleRate",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "requestedMode",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "resampling",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "sourceChannels",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "sourceFormat",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "sourceSampleRate",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "xruns",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "BeatMapSnapshot": [
+   {
+    "name": "analyzing",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "beats",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "bpm",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "downbeats",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "trackKey",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "CadenceLineRecord": [
+   {
+    "name": "lineIndex",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "words",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "CadenceWordRecord": [
+   {
+    "name": "emphasis",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "emphasisScore",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "endUtf16",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "phraseEnd",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "startUtf16",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "weak",
+    "type": "Z",
+    "raw": "Z"
+   }
+  ],
+  "ChorusSegment": [
+   {
+    "name": "endSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "startSeconds",
+    "type": "D",
+    "raw": "D"
+   }
+  ],
+  "CollectionCard": [
+   {
+    "name": "coverUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "kind",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "subtitle",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "trackCount",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "CollectionPage": [
+   {
+    "name": "artists",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "loading",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "tracks",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "CoverAsk": [
+   {
+    "name": "height",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "path",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "url",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "width",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "CoverImage": [
+   {
+    "name": "height",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "rgba",
+    "type": "[B",
+    "raw": "[B"
+   },
+   {
+    "name": "width",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "CustomSourceItem": [
+   {
+    "name": "author",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "description",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "enabled",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "id",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "latencyMs",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "name",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "platforms",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "status",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "version",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "CustomSourcesSnapshot": [
+   {
+    "name": "customOnly",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "items",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "DiagnosticLogStats": [
+   {
+    "name": "enabled",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "lineCount",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "recentLines",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "sizeBytes",
+    "type": "J",
+    "raw": "J"
+   }
+  ],
+  "DownloadTask": [
+   {
+    "name": "album",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "artist",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "id",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/DownloadPhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/DownloadPhase;"
+   },
+   {
+    "name": "provider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "quality",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "savedPath",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "songId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "ExploreArtist": [
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "name",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "ExploreCard": [
+   {
+    "name": "albumKey",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "artists",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "coverUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "key",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "playable",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "section",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "sectionTitle",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "subtitle",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "trackIndex",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "HomeSnapshot": [
+   {
+    "name": "cards",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "explore",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "loading",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "session",
+    "type": "Lio/github/techuouo520/folia/bridge/SessionSnapshot;",
+    "raw": "Lio/github/techuouo520/folia/bridge/SessionSnapshot;"
+   }
+  ],
+  "LibraryTrack": [
+   {
+    "name": "album",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "albumArtist",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "artist",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "bitDepth",
+    "type": "B",
+    "raw": "B"
+   },
+   {
+    "name": "bitrate",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "coverUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "discNo",
+    "type": "Lnw2;",
+    "raw": "Lnw2;"
+   },
+   {
+    "name": "durationSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "format",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "hasCover",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "id",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "onlineId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "path",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "provider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "sampleRate",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "sourceMetadata",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "trackNo",
+    "type": "Lnw2;",
+    "raw": "Lnw2;"
+   }
+  ],
+  "LicenseSnapshot": [
+   {
+    "name": "deviceIdShort",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "enforcementEnabled",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "expiresAt",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "freeTrialDays",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "keyMasked",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "lastCloudSync",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "maxDevices",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "message",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "needsCloudRefresh",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "offlineUntil",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "plan",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "state",
+    "type": "Lio/github/techuouo520/folia/bridge/LicenseState;",
+    "raw": "Lio/github/techuouo520/folia/bridge/LicenseState;"
+   }
+  ],
+  "LoginSnapshot": [
+   {
+    "name": "message",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "modules",
+    "type": "[B",
+    "raw": "[B"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/LoginPhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/LoginPhase;"
+   },
+   {
+    "name": "width",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "LyricLine": [
+   {
+    "name": "endSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "startSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "text",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "words",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "LyricSnapshot": [
+   {
+    "name": "lineIndex",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "lines",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "wordIndex",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "LyricWord": [
+   {
+    "name": "endSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "startSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "text",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "LyricsSourceInfo": [
+   {
+    "name": "activeProvider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "candidateCount",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "candidateIndex",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "isOverridden",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "matchedLabel",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "nativeProvider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "MonetFilteredMask": [
+   {
+    "name": "height",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "left",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "pixels",
+    "type": "[B",
+    "raw": "[B"
+   },
+   {
+    "name": "top",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "width",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "MonetOptions": [
+   {
+    "name": "fontScale",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "fullWidthSpectrum",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "keywordColoring",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "lineSpectrum",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "portraitOffset",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "portraitPath",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "showDescription",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "showHanger",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "showSpectrum",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "squarePortrait",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "useCustom",
+    "type": "Z",
+    "raw": "Z"
+   }
+  ],
+  "MonetTickerLine": [
+   {
+    "name": "endMs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "startMs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "text",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "translation",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "wordEnds",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "wordTimes",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "NebbiaOptions": [
+   {
+    "name": "busSpeed",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "fingerWipe",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "fontScale",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "mist",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "neon",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "rainHit",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "refog",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "strokeWidth",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "writeSpeed",
+    "type": "F",
+    "raw": "F"
+   }
+  ],
+  "PhoneCodeResult": [
+   {
+    "name": "message",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/PhoneCodePhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/PhoneCodePhase;"
+   },
+   {
+    "name": "securityUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "PhoneDeviceInfo": [
+   {
+    "name": "androidId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "mcc",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "mnc",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "netType",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "openUdid2SeedMs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "osVer",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "phoneType",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "rom",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "uiMode",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "PlacedTile": [
+   {
+    "name": "alpha",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "height",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "index",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "lift",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "scale",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "squeeze",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "visible",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "width",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "x",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "y",
+    "type": "F",
+    "raw": "F"
+   }
+  ],
+  "PlatformInfo": [
+   {
+    "name": "color",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "id",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "letter",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "loginNote",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "loginTitle",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "name",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "shortName",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "PlaybackSnapshot": [
+   {
+    "name": "album",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "artist",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "coverUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "currentLyric",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "durationSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "hasNext",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "hasPrevious",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "issue",
+    "type": "Lio/github/techuouo520/folia/bridge/PlaybackIssue;",
+    "raw": "Lio/github/techuouo520/folia/bridge/PlaybackIssue;"
+   },
+   {
+    "name": "loading",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "onlineId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "path",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "positionSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "provider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "queueGeneration",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "queueIndex",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "queueLength",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "repeatMode",
+    "type": "Lio/github/techuouo520/folia/bridge/RepeatMode;",
+    "raw": "Lio/github/techuouo520/folia/bridge/RepeatMode;"
+   },
+   {
+    "name": "state",
+    "type": "Lio/github/techuouo520/folia/bridge/TransportState;",
+    "raw": "Lio/github/techuouo520/folia/bridge/TransportState;"
+   },
+   {
+    "name": "title",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "trackId",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "volume",
+    "type": "F",
+    "raw": "F"
+   }
+  ],
+  "QualityProbeItem": [
+   {
+    "name": "actualQuality",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "extension",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "label",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "latencyMs",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "qualityId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "status",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "ScanSnapshot": [
+   {
+    "name": "currentFile",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "dirsScanned",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "filteredShort",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/ScanPhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/ScanPhase;"
+   },
+   {
+    "name": "reading",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "readingTotal",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "removed",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "seen",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "stage",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "total",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "updated",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "SearchSnapshot": [
+   {
+    "name": "alternatives",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "hasMore",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "loading",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "nextOffset",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "query",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "tracks",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   }
+  ],
+  "SessionSnapshot": [
+   {
+    "name": "avatarUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "nickname",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/SessionPhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/SessionPhase;"
+   },
+   {
+    "name": "provider",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "userId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "SleepTimerSnapshot": [
+   {
+    "name": "finishCurrentTrack",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "mode",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "remainingSeconds",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "remainingTracks",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "SongSectionRecord": [
+   {
+    "name": "endSeconds",
+    "type": "D",
+    "raw": "D"
+   },
+   {
+    "name": "label",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "startSeconds",
+    "type": "D",
+    "raw": "D"
+   }
+  ],
+  "TrackComment": [
+   {
+    "name": "author",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "avatarUrl",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "content",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "id",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "images",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "liked",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "likedCount",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "location",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "repliedAuthor",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "repliedContent",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "replyCount",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "timeMs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "voice",
+    "type": "Lio/github/techuouo520/folia/bridge/TrackCommentVoice;",
+    "raw": "Lio/github/techuouo520/folia/bridge/TrackCommentVoice;"
+   }
+  ],
+  "TrackCommentImage": [
+   {
+    "name": "height",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "url",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "width",
+    "type": "I",
+    "raw": "I"
+   }
+  ],
+  "TrackCommentPage": [
+   {
+    "name": "hasMore",
+    "type": "Z",
+    "raw": "Z"
+   },
+   {
+    "name": "items",
+    "type": "Ljava/util/List;",
+    "raw": "Ljava/util/List;"
+   },
+   {
+    "name": "nextCursor",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "total",
+    "type": "J",
+    "raw": "J"
+   }
+  ],
+  "TrackCommentVoice": [
+   {
+    "name": "asrText",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "durationMs",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "tag",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "url",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "UpdateSnapshot": [
+   {
+    "name": "apkPath",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "downloadedBytes",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "error",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "notes",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "phase",
+    "type": "Lio/github/techuouo520/folia/bridge/UpdatePhase;",
+    "raw": "Lio/github/techuouo520/folia/bridge/UpdatePhase;"
+   },
+   {
+    "name": "publishedAt",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "sha256",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "speedBps",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "targetId",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "totalBytes",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "url",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   },
+   {
+    "name": "version",
+    "type": "Ljava/lang/String;",
+    "raw": "Ljava/lang/String;"
+   }
+  ],
+  "WallBoard": [
+   {
+    "name": "callCounter",
+    "type": "Ljava/util/concurrent/atomic/AtomicLong;",
+    "raw": "Ljava/util/concurrent/atomic/AtomicLong;"
+   },
+   {
+    "name": "cleanable",
+    "type": "Lio/github/techuouo520/folia/bridge/UniffiCleaner$Cleanable;",
+    "raw": "Lio/github/techuouo520/folia/bridge/UniffiCleaner$Cleanable;"
+   },
+   {
+    "name": "handle",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "wasDestroyed",
+    "type": "Ljava/util/concurrent/atomic/AtomicBoolean;",
+    "raw": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+   }
+  ],
+  "WallPose": [
+   {
+    "name": "alpha",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "lift",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "scale",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "squeeze",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "visible",
+    "type": "Z",
+    "raw": "Z"
+   }
+  ],
+  "WallTile": [
+   {
+    "name": "height",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "index",
+    "type": "I",
+    "raw": "I"
+   },
+   {
+    "name": "width",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "x",
+    "type": "F",
+    "raw": "F"
+   },
+   {
+    "name": "y",
+    "type": "F",
+    "raw": "F"
+   }
+  ],
+  "YoluBridge": [
+   {
+    "name": "callCounter",
+    "type": "Ljava/util/concurrent/atomic/AtomicLong;",
+    "raw": "Ljava/util/concurrent/atomic/AtomicLong;"
+   },
+   {
+    "name": "cleanable",
+    "type": "Lio/github/techuouo520/folia/bridge/UniffiCleaner$Cleanable;",
+    "raw": "Lio/github/techuouo520/folia/bridge/UniffiCleaner$Cleanable;"
+   },
+   {
+    "name": "handle",
+    "type": "J",
+    "raw": "J"
+   },
+   {
+    "name": "wasDestroyed",
+    "type": "Ljava/util/concurrent/atomic/AtomicBoolean;",
+    "raw": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+   }
+  ]
+ },
+ "enums": {}
+}

@@ -1,0 +1,9 @@
+[package]
+name = "yolu-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+yolu-core = { path = "../yolu-core" }
+iced.workspace = true
