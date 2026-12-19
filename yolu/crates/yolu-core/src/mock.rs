@@ -361,10 +361,10 @@ fn demo_platforms() -> Vec<PlatformInfo> {
         color, login_title: format!("登录{name}"), login_note: String::new(),
     };
     vec![
-        p("netease", "网易云音乐", "网易云", "网", 0xFFD33A2C),
-        p("kugou", "酷狗音乐", "酷狗", "酷", 0xFF2E7CF6),
-        p("qq", "QQ音乐", "QQ音乐", "Q", 0xFFF7D046),
-        p("bodian", "波点音乐", "波点", "波", 0xFF3ED6A8),
+        p("netease", "网易云音乐", "网易云", "网", 0xFFD33A2Cu32 as i32),
+        p("kugou", "酷狗音乐", "酷狗", "酷", 0xFF2E7CF6u32 as i32),
+        p("qq", "QQ音乐", "QQ音乐", "Q", 0xFFF7D046u32 as i32),
+        p("bodian", "波点音乐", "波点", "波", 0xFF3ED6A8u32 as i32),
     ]
 }
 
